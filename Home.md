@@ -1,1 +1,1 @@
-Welcome to the Visualizacion-y-Storytelling wiki!
+Bienvenido a la wiki de Visualización y Storytelling!
