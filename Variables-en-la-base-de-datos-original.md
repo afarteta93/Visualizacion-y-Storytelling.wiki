@@ -38,7 +38,7 @@
 
 **State** - *Texto* - Estado donde trabaja la persona (opcional, solo aplica para Estados Unidos)
 
-**City** - *Text* - Ciudad donde trabaja la persona.
+**City** - *Texto* - Ciudad donde trabaja la persona.
 
 **Overall years of professional experience** - *Texto* - Años de experiencia profesional total, expresado en alguno de los siguientes rangos:
 - 1 año o menos
