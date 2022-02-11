@@ -66,7 +66,7 @@
 - Non-binary (No binario)
 - Other or prefer not to answer (Otro o prefiere no responder)
 
-**Race** - Texto* - Raza de la persona. Se permiten múltiples selecciones dentro de los siguientes valores:
+**Race** - *Texto* - Raza de la persona. Se permiten múltiples selecciones dentro de los siguientes valores:
 - Asian or Asian American (Asiático o o asiático-americano)
 - Black or African American (Negro o afroamericano)
 - Hispanic, Latino, or Spanish origin (Hispánico, Latino o de origen español)
