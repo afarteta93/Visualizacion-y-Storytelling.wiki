@@ -13,7 +13,7 @@
 
    b. Se extrae la lista de entradas únicas para el campo *Country* usando la función UNIQUE().
 
-   c. Se define un nombre estandarizado para cada país (p.e. "United states").
+   c. Se define un nombre estandarizado para cada país (p.e. "USA", "UK", "Canada", etc.).
 
    d. Para cada elemento de la lista, se asigna uno de los nombres estandarizados o "Undefined", según corresponda. Respuestas incoherentes o 
       incorrectas como "California", "San Francisco", "Contracts", "currently finance", etc. se asigna el valor de Undefined. Los países del Reino Unido, 
