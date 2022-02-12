@@ -195,4 +195,11 @@ END
 
 **Descripción:** Representa los ingresos totales anuales (salario + compensaciones monetarias adicionales) en pesos colombianos.
 
-**Paso a paso:** Sumar *Annual salary (COP)* y *Other monetary compensation (COP)*.
+**Paso a paso:** Sumar *Annual salary (COP)* y *Other monetary compensation (COP)*. Hay que tener en cuenta que la variable que almacena otras compensaciones monetarias puede ser nula si la persona dejó este campo en blanco al responder la encuesta:
+
+```
+CASE
+WHEN Other monetary compensation (COP) IS null THEN Annual salary (COP)
+ELSE Annual salary (COP) + Other monetary compensation (COP)
+END
+```
