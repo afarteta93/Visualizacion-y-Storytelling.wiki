@@ -135,4 +135,4 @@ WHEN TRIM(LOWER(Currency - other)) IS null AND TRIM(LOWER(Country - Dirty)) IN (
 ELSE Currency - Dirty
 END
 ```
-En este caso, la variable *Currency - Dirty* hace referencia a la variable original *Currency*. Para el caso de los registros que tienen valores vacíos en el campo *Currency - other*, se utiliza el país para deducir la moneda. Para la codificación de la moneda se utiliza la (codificación ISO)[https://docs.1010data.com/1010dataReferenceManual/DataTypesAndFormats/currencyUnitCodes.html]
+En este caso, la variable *Currency - Dirty* hace referencia a la variable original *Currency*. Para el caso de los registros que tienen valores vacíos en el campo *Currency - other*, se utiliza el país para deducir la moneda. Para la codificación de la moneda se utiliza la [codificación ISO](https://docs.1010data.com/1010dataReferenceManual/DataTypesAndFormats/currencyUnitCodes.html)
