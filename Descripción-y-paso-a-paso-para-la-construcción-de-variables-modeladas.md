@@ -6,7 +6,7 @@
 
 **Descripción:** Construida a partir de la variable original *Country*, contiene el nombre estandarizado del país en que trabaja la persona. Si no se puede identificar el país correctamente a partir de la información, toma como valor "Undefined".
 
-**Paso a Paso:**
+**Paso a paso:**
 1. Procesamiento manual en Excel:
 
    a. Se descarga el archivo a Microsoft Excel.
@@ -81,7 +81,7 @@
 
 **Descripción:** Construida a partir de la variable original *City*, contiene el nombre estandarizado de la ciudad en que trabaja la persona.
 
-**Paso a Paso:** Aunque se podría aplicar un procedimiento similar al utilizado para limpiar la variable *Country*, por limitaciones de tiempo, y dado el número tan alto de ciudades, únicamente se estandariza el uso de mayúsculas y se eliminan los espacios al inicio y al final de los registros, cambiando el nombre de la variable original a *City - Dirty* y utilizando el siguiente script:
+**Paso a paso:** Aunque se podría aplicar un procedimiento similar al utilizado para limpiar la variable *Country*, por limitaciones de tiempo, y dado el número tan alto de ciudades, únicamente se estandariza el uso de mayúsculas y se eliminan los espacios al inicio y al final de los registros, cambiando el nombre de la variable original a *City - Dirty* y utilizando el siguiente script:
 
 ```
 CONCAT(UPPER(LEFT_TEXT(TRIM(LOWER(City - Dirty)), 1)), SUBSTR(TRIM(LOWER(City - Dirty)), 2, 900))
@@ -91,7 +91,7 @@ CONCAT(UPPER(LEFT_TEXT(TRIM(LOWER(City - Dirty)), 1)), SUBSTR(TRIM(LOWER(City - 
 
 **Descripción:** Construida a partir de las variables originales *Currency* y *Currency - other*, contiene el nombre estandarizado de la moneda en la que están expresados el salario y las compensaciones adicionales.
 
-**Paso a Paso:**
+**Paso a paso:**
 
 Se sigue un procedimiento similar al aplicado para limpiar la información de los países, resultando en el siguiente script para construir la variable:
 
@@ -136,3 +136,63 @@ ELSE Currency - Dirty
 END
 ```
 En este caso, la variable *Currency - Dirty* hace referencia a la variable original *Currency*. Para el caso de los registros que tienen valores vacíos en el campo *Currency - other*, se utiliza el país para deducir la moneda. Para la codificación de la moneda se utiliza la [codificación ISO](https://docs.1010data.com/1010dataReferenceManual/DataTypesAndFormats/currencyUnitCodes.html)
+
+### **Annual salary (COP)** - *Numérica* 
+
+**Descripción:** Representa el salario anual de la persona, convertido a pesos colombianos.
+
+**Paso a paso:**
+1. Se buscan las tasas de cambio de cada moneda usando la función de convertidor de monedas de Google (se digita en el buscador "usd to cop", "cad to cop", "hrk to cop", etc.). Para efectos de este ejercicio, se tomaron las tasas de cambio del 10 de febrero de 2022.
+2. Se convierten los salarios anuales a pesos colombianos, aplicando cada una de las tasas de cambio con el siguiente script:
+```
+CASE
+WHEN Currency = "USD" THEN Annual salary * 3918.84
+WHEN Currency = "CAD" THEN Annual salary * 3108.74
+WHEN Currency = "GBP" THEN Annual salary * 5343.05
+WHEN Currency = "EUR" THEN Annual salary * 4501.6
+WHEN Currency = "AUD/NZD" THEN Annual salary * 2709.695
+WHEN Currency = "SEK" THEN Annual salary * 420.63
+WHEN Currency = "CHF" THEN Annual salary * 4234.23
+WHEN Currency = "JPY" THEN Annual salary * 33.77
+WHEN Currency = "ZAR" THEN Annual salary * 260.58
+WHEN Currency = "DKK" THEN Annual salary * 604.99
+WHEN Currency = "MYR" THEN Annual salary * 936.74
+WHEN Currency = "NOK" THEN Annual salary * 443.86
+WHEN Currency = "INR" THEN Annual salary * 51.88
+WHEN Currency = "BRL" THEN Annual salary * 746.42
+WHEN Currency = "AUD" THEN Annual salary * 2806.52
+WHEN Currency = "SGD" THEN Annual salary * 2912.42
+WHEN Currency = "ILS" THEN Annual salary * 1217.63
+WHEN Currency = "PLN" THEN Annual salary * 993.22
+WHEN Currency = "PHP" THEN Annual salary * 76.17
+WHEN Currency = "CZK" THEN Annual salary * 183.69
+WHEN Currency = "ARS" THEN Annual salary * 37.2
+WHEN Currency = "KRW" THEN Annual salary * 3.27
+WHEN Currency = "NZD" THEN Annual salary * 2612.87
+WHEN Currency = "CNY" THEN Annual salary * 616.74
+WHEN Currency = "MXN" THEN Annual salary * 192.75
+WHEN Currency = "HKD" THEN Annual salary * 505.06
+WHEN Currency = "THB" THEN Annual salary * 119.75
+WHEN Currency = "TWD" THEN Annual salary * 140.76
+WHEN Currency = "IDR" THEN Annual salary * 0.27
+WHEN Currency = "TRY" THEN Annual salary * 290.33
+WHEN Currency = "BDT" THEN Annual salary * 45.6
+WHEN Currency = "HRK" THEN Annual salary * 594.05
+WHEN Currency = "SAR" THEN Annual salary * 1044.54
+WHEN Currency = "LRK" THEN Annual salary * 19.32
+WHEN Currency = "TTD" THEN Annual salary * 576.85
+WHEN Currency = "COP" THEN Annual salary
+END
+```
+
+### **Other monetary compensation (COP)** - *Numérica* 
+
+**Descripción:** Representa las compensaciones monetarias adicionales de la persona, convertido a pesos colombianos.
+
+**Paso a paso:** Igual que el procedimiento aplicado para el cálculo del salario anual en pesos, pero utilizando la variable *Other monetary comp*
+
+### **Total income (COP)** - *Numérica*
+
+**Descripción:** Representa los ingresos totales anuales (salario + compensaciones monetarias adicionales) en pesos colombianos.
+
+**Paso a paso:** Sumar *Annual salary (COP)* y *Other monetary compensation (COP)*.
