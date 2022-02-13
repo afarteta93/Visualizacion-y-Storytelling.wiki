@@ -4,4 +4,4 @@ Bienvenido a la wiki de Visualización y Storytelling!
 
 - [Variables en la base de datos original](Variables-en-la-base-de-datos-original)
 - [Descripción y paso a paso para la construcción de variables modeladas](Descripción-y-paso-a-paso-para-la-construcción-de-variables-modeladas)
-- [Dashboard] (https://datastudio.google.com/reporting/a45436b6-4909-4263-be23-6acc64bfb592)
+- [Dashboard](https://datastudio.google.com/reporting/a45436b6-4909-4263-be23-6acc64bfb592)
