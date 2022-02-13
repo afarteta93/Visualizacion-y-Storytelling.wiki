@@ -203,3 +203,39 @@ WHEN Other monetary compensation (COP) IS null THEN Annual salary (COP)
 ELSE Annual salary (COP) + Other monetary compensation (COP)
 END
 ```
+
+### **YOE Hierarchy** - *Numérica*
+
+**Descripción:** Variable auxiliar para ordenar las categorías de años de experiencia.
+
+**Paso a paso:** Creada a partir del siguiente script:
+
+```
+CASE
+WHEN Overall years of professional experience = '1 year or less' THEN 1
+WHEN Overall years of professional experience = '2 - 4 years' THEN 2
+WHEN Overall years of professional experience = '5-7 years' THEN 3
+WHEN Overall years of professional experience = '8 - 10 years' THEN 4
+WHEN Overall years of professional experience = '11 - 20 years' THEN 5
+WHEN Overall years of professional experience = '21 - 30 years' THEN 6
+WHEN Overall years of professional experience = '31 - 40 years' THEN 7
+WHEN Overall years of professional experience = '41 years or more' THEN 8
+END
+```
+
+### **Gender Hierarchy** - *Numérica*
+
+**Descripción:** Variable auxiliar para ordenar las categorías de género.
+
+**Paso a paso:** Creada a partir del siguiente script:
+
+```
+CASE
+WHEN Gender = 'Man' THEN 1
+WHEN Gender = 'Woman' THEN 2
+WHEN Gender = 'Non-binary' THEN 3
+WHEN Gender = 'Other or prefer not to answer' THEN 4
+WHEN Gender = 'Prefer not to answer' THEN 5
+ELSE 6
+END
+```
